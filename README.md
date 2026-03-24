@@ -1,46 +1,52 @@
-# Getting Started with Create React App
+Voici les étapes détaillées pour structurer et lancer votre portfolio :
+1. Mise en route et Structure du Projet
+Initialisation : Exécutez {Link: cette commande YouTube https://www.youtube.com/watch?v=K4en4KMHk1w} dans votre terminal, en choisissant Tailwind CSS et l'App Router si proposé.
+npx create-next-app@latest mon-portfolio
+Structure : Utilisez le dossier app/ (App Router) pour définir vos routes.
+app/page.js : Page d'accueil.
+app/about/page.js : Page "À propos".
+app/projets/page.js : Page des projets.
+app/contact/page.js : Page contact.
+Composants : Créez un dossier components/ à la racine pour réutiliser des éléments (Navbar, Footer, CardProjet). 
+noqta.tn
+noqta.tn
+ +3
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+2. Stylisation et Images
+Stylisation (Modules CSS) : Créez des fichiers NomComposant.module.css pour un style scoped (local).
+jsx
+import styles from './Button.module.css';
+export const Button = () => <button className={styles.error}>Erreur</button>;
+Images (next/image) : Placez vos images dans le dossier public/. Utilisez le composant Image pour l'optimisation automatique (lazy loading, taille).
+jsx
+import Image from 'next/image';
+import profilPic from '../public/me.png';
 
-## Available Scripts
+export default function Page() {
+  return <Image src={profilPic} alt="Photo de profil" width={500} height={500} />;
+}
+ 
+noqta.tn
+noqta.tn
+ +2
+3. Routage par Fichier (App Router)
+Next.js utilise le système de fichiers pour le routage. Pour créer de nouvelles pages : 
+Créez un nouveau dossier sous app/ (ex: projets).
+Ajoutez un fichier page.js à l'intérieur.
+Le lien sera accessible via votre-site.com/projets. 
+Medium
+Medium
+Exemple de navigation (app/components/Navbar.js) :
+jsx
+import Link from 'next/link';
 
-In the project directory, you can run:
+export default function Navbar() {
+  return (
+    <nav>
+      <Link href="/">Accueil</Link>
+      <Link href="/about">À propos</Link>
+      <Link href="/projets">Projets</Link>
+    </nav>
+  );
+}
 
-### `npm start`
-
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in the browser.
-
-The page will reload if you make edits.\
-You will also see any lint errors in the console.
-
-### `npm test`
-
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
-
-### `npm run build`
-
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
-
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can’t go back!**
-
-If you aren’t satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you’re on your own.
-
-You don’t have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn’t feel obligated to use this feature. However we understand that this tool wouldn’t be useful if you couldn’t customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
