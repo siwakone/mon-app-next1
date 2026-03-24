@@ -1,0 +1,90 @@
+npm create vite@latest my-app -- --template react-ts
+cd my-app
+npm install
+npm run dev
+
+npx create-react-app my-app --template typescript
+cd my-app
+npm start
+
+echo "# react-typescriptappli" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin https://github.com/siwakone/react-typescriptappli.git
+git push -u origin main
+
+
+
+Étapes de conversion
+Changement d'extension : Renommer les fichiers en .tsx (ex: Salut.tsx, Compteur.tsx).
+Typage des Props : Créer une interface pour définir les types des propriétés reçues.
+Typage du State : Définir une interface pour la structure de l'état du composant.
+Typage des Événements : Spécifier le type des événements (ex: React.MouseEvent<HTMLButtonElement>).
+Nettoyage : Correction des erreurs de syntaxe
+
+
+Code 01 (Fonctionnel) -> Salut.tsx
+typescript
+import React from 'react';
+
+// 1. Définir l'interface pour les props
+interface SalutProps {
+  nom: string; // Le nom doit être une chaîne de caractères
+}
+
+// 2. Appliquer l'interface à la fonction
+const Salut: React.FC<SalutProps> = ({ nom }) => {
+  return <div>Bonjour, {nom} !</div>;
+};
+
+export default Salut;
+
+
+Code 02 (Classe) -> Compteur.tsx
+typescript
+import React, { Component, MouseEvent } from 'react';
+
+// 1. Définir l'interface pour l'état (state)
+interface CompteurState {
+  compte: number; // Le compte est un nombre
+}
+
+// 2. Définir l'interface pour les props (vide ici)
+interface CompteurProps {}
+
+// 3. Appliquer les interfaces à la classe <Props, State>
+class Compteur extends Component<CompteurProps, CompteurState> {
+  // 4. Initialiser l'état avec le type défini
+  state: CompteurState = {
+    compte: 0
+  };
+
+  // 5. Typer la fonction d'incrémentation
+  increment = (event: MouseEvent<HTMLButtonElement>) => {
+    this.setState({ compte: this.state.compte + 1 });
+  };
+
+  render() {
+    return (
+      <div>
+        <p>Count : {this.state.compte}</p>
+        <button onClick={this.increment}>Increment</button>
+      </div>
+    );
+  }
+}
+
+
+
+export default Compteur;
+
+
+
+
+Résumé des changements
+Salut.tsx : Ajout de SalutProps pour typer {nom}.
+Compteur.tsx : Ajout de CompteurState pour l'état et typage de onClick.
+Correction de la faute de frappe Composante en Component et count en
+
